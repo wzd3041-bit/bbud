@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>私密护理按摩仪</title>
+<style>
+body{margin:0;font-family:Arial;background:#f5f5f5;}
+.header{background:#fff;padding:15px;font-weight:bold;text-align:center;}
+.banner{background:#ff4d4f;color:#fff;padding:10px;text-align:center;}
+.product{background:#fff;margin:10px;padding:15px;}
+.price{color:#ff4d4f;font-size:28px;margin:10px 0;}
+.old{color:#999;text-decoration:line-through;}
+.btn{position:fixed;bottom:0;width:100%;background:#ff4d4f;color:#fff;text-align:center;padding:18px;font-size:20px;text-decoration:none;}
+.note{font-size:12px;color:#888;margin-top:10px;}
+.comment{background:#fff;margin:10px;padding:15px;font-size:14px;}
+</style>
+</head>
+<body>
+
+<div class="header">商品详情</div>
+
+<div class="banner">
+🔥 限时特惠：<span id="time">05:00</span> 内下单立减100元
+</div>
+
+<div class="product">
+<h2>私密护理按摩仪（热销款）</h2>
+<div class="price">￥199 <span class="old">￥299</span></div>
+<div id="order"></div>
+<p>✔ 温和舒适<br>✔ 静音设计<br>✔ 保密发货</p>
+<p class="note">付款后截图给我，24小时内安排发货</p>
+</div>
+
+<div class="comment">
+<strong>用户评价（98%好评）</strong><br><br>
+张伟：效果不错，挺温和的 👍<br><br>
+李强：包装很隐私，这点很好<br><br>
+王磊：比想象中好用，下次还会买
+</div>
+
+<a id="payBtn" class="btn" href="#">立即购买</a>
+
+<script>
+let orderId = "HP" + new Date().getTime();
+document.getElementById("order").innerHTML = "订单编号：" + orderId;
+
+let num = Math.floor(Math.random()*50)+20;
+document.getElementById("order").innerHTML += "<br>已有"+num+"人付款";
+
+let t = 300;
+setInterval(()=>{
+  let m = parseInt(t/60);
+  let s = t%60;
+  document.getElementById("time").innerHTML = (m<10?"0"+m:m)+":"+(s<10?"0"+s:s);
+  t--;
+},1000);
+
+// 你的付款链接
+let wechatPayLink = "#付款:wang(Blueboy3one)/按摩仪收款/001";
+
+document.getElementById("payBtn").addEventListener("click", function(){
+    window.location.href = wechatPayLink;
+});
+</script>
+
+</body>
+</html>
